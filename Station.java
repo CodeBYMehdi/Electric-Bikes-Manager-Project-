@@ -31,7 +31,7 @@ public class Station {
     
     public boolean existsFreeDock() {return dockedBikesCount < capacity;}
 
-    public boolean isEmpty() {return !getBikeIterator().hasNext();}
+    public boolean isNotAvailable() {return !getBikeIterator().hasNext() || while getIterator.hasNext() {}}
     
     public void addBike(Bike newBike) {
         dockedBikes[dockedBikesCount] = newBike;
