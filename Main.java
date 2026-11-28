@@ -34,6 +34,7 @@ public class Main{
     public final String USER_SUCCESSFULLY_ADDED = "User %s successfully registered with balance %.2f euros.%n";
     public final String INEXISTENT_USER = "User %s not registered.%n";
     public final String INSUFFICIENT_BALANCE = "Insufficient balance.%n";
+    public final String USER_ALREADY_RIDING = "User %s already riding.%n";
     
     public static final int INITIAL_STATIONS_CAPACITY = 10;
     public static final int INITIAL_BIKES_CAPACITY = 10;
@@ -187,15 +188,18 @@ public class Main{
         if (findClient(userName) == null) {
             System.out.printf(INEXISTENT_USER, userName);
         } else {
+            if (findClient(userName).getIsRiding()) {
+                System.out.printf(USER_ALREADY_RIDING, userName);
+            }
             if (!(findClient(userName).canPickBike())) {
                 System.out.printf(INSUFFICIENT_BALANCE);
             }
-        }
-        if (findStation(stationName) == null) {
-            System.out.printf(INEXISTENT_STATION, stationName);
-        } else {
-            if (findStation(stationName).isEmpty()) {
-                System.out.printf(EMPTY_STATION);
+            if (findStation(stationName) == null) {
+                System.out.printf(INEXISTENT_STATION, stationName);
+            } else {
+                if (findStation(stationName).isEmpty() || ) {
+                    System.out.printf(EMPTY_STATION);
+                }
             }
         }
     }
@@ -227,7 +231,7 @@ public class Main{
     public  void executeOperations(Scanner in, String command) {
         switch (command) {
             case INSTALL -> processInstall(in);
-            case EXIT -> processExit(in);
+            case EXIT -> processExit();
             case ADD -> processAdd(in);
             case REGISTER -> processRegister(in);
             case PICK_UP -> processPickUp(in);
