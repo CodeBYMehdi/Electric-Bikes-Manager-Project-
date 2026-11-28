@@ -133,9 +133,8 @@ public class Main{
         }
         
     }
-    public void processExit(){
-        System.out.printf(EXIT_MSG);
-    }
+    public void processExit(){System.out.printf(EXIT_MSG);}
+    
     public void processAdd(Scanner in) {
         String bikeId = in.next();
         String stationName = in.next();
