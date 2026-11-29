@@ -2,7 +2,7 @@
 /**
  * This class defines the behavior of the Client/User 
  *
- * @author Mehdi, Zakhar Alshuk
+ * @author Mehdi Ben Jemia, Zakhar Alshuk
  * @version 0.0.1
  */
 public class Client {
@@ -26,10 +26,7 @@ public class Client {
     public boolean isRiding(){return currentBike != null;}
 
     public String getUserName() {return userName;}
-    public int getBalance() {
-        if(balance < 0){return 0;}
-        return balance;
-    }
+    public int getBalance() {return balance;}
     public boolean getIsRiding() {return isRiding;}
     
     public boolean canPickBike() {return balance >= 100;}
@@ -39,14 +36,13 @@ public class Client {
     public void startRide(Bike bike , int timestamp ){
         currentBike = bike;
         pickupTime = timestamp;
-
     }
     public void pay(int amount) {
         if (amount > 0) {
             balance += amount;
         }
     }
-    public int finishRide( int timestamp){
+    public int rideCompletion(int timestamp){
         int duration = timestamp - pickupTime;
         int parts = 1 + (duration - 1)/45;
         int cost = parts * 100;
