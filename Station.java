@@ -3,7 +3,7 @@
  * This class establishes the operating rules 
  * for the Electric Bike Stations
  *
- * @author Mehdi, Zakhar Alshuk
+ * @author Mehdi Ben Jemia, Zakhar Alshuk
  * @version 0.0.1
  */
 public class Station {
@@ -33,8 +33,6 @@ public class Station {
     
     public boolean existsFreeDock() {return dockedBikesCount < capacity;}
 
-    public boolean isNotAvailable() {return !getBikeIterator().hasNext() || while getIterator.hasNext() {}}
-
     public boolean isEmpty() {return dockedBikesCount == 0;}
 
     public void addBike(Bike newBike) {
@@ -49,7 +47,7 @@ public class Station {
     }
 
     private boolean priority(Bike first, Bike second){
-        if( first.getBattery() != second.getBattery()){
+        if( first.getBattery() != second.getBattery()) {
             return first.getBattery() > second.getBattery();
         }
         return first.getId().compareTo(second.getId()) < 0;
