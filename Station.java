@@ -82,8 +82,19 @@ public class Station {
         for(int i = 0; i < dockedBikesCount; i++){
             sortedBikes[i] = dockedBikes[i];
         }
+        for (int i =0; i < sortedBikes.length-1; i++){
+            int bestId = i;
+            for (int j = i+1; j < sortedBikes.length; j++){
+                if(priority(sortedBikes[j], sortedBikes[bestId])){
+                    bestId = j;
+                }
+            }
+            Bike temp = sortedBikes[bestId];
+            sortedBikes[i] = sortedBikes[bestId];
+            sortedBikes[bestId] = temp;
+        }
+
         return sortedBikes;
-        //TODO Acabar a seleçãp !!!
     }
 
 }
