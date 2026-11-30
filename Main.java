@@ -8,48 +8,48 @@ import java.util.Scanner;
  */
 
 public class Main{
-    public final String INVALID_COMAND_MSG = "Invalid command.";
-    public final String EXIT_MSG = "Application exited.";
-    
-    public final String INSTALL = "install";
-    public final String EXIT = "exit";
-    public final String ADD = "add";
-    public final String REGISTER = "register";
-    public final String PICK_UP = "pickup";
-    public final String RETURN = "return";
-    public final String STATION = "station";
-    public final String PAY  = "pay";
-    public final String TOP = "top";
-    
-    public final String STATION_EXISTS = "Station %s already exists.%n";
-    public final String INVALID_CAPACITY = "Station %s cannot be created with %d docking stations.%n";
-    public final String STATION_SUCCESSFULLY_CREATED = "Station %s is available with %d docking stations.%n";
-    public final String EMPTY_STATION = "No bike available.%n";
-    public final String FULL_STATION = "Station %s is full.%n";
-    
-    public final String BIKE_EXISTS = "Bike %s already exists.%n";
-    public final String INEXISTENT_STATION = "Station %s not found.%n";
-    public final String NO_FREE_DOCKS = "Station %s does not have available docks.%n";
-    public final String BIKE_SUCCESSFULLY_ADDED = "Station %s now has bike %s in one of its docking stations.%n";
-    public final String BIKE_SUCCESSFULLY_UNLOCKED = "Bike %s unlocked.%n";
-    public final String BIKE_SUCCESSFULLY_RETURNED = "Bike returned. Cost: %.2f euros.%n";
-    
-    public final String USER_ALREADY_REGISTERED = "User %s already registered.%n";
-    public final String USER_SUCCESSFULLY_ADDED = "User %s successfully registered with balance %.2f euros.%n";
-    public final String INEXISTENT_USER = "User %s not registered.%n";
-    public final String INSUFFICIENT_BALANCE = "Insufficient balance.%n";
-    public final String USER_ALREADY_RIDING = "User %s already riding.%n";
-    public final String USER_NOT_RIDING = "User %s is not riding.%n";
-    public final String INVALID_AMOUNT = "Invalid amount %.2f euros.%n";
-    public final String BALANCE_SUCCESSFULLY_UPDATED = "%s has a balance of %.2f euros.%n";
-    
-    public static final int INITIAL_STATIONS_CAPACITY = 10;
-    public static final int INITIAL_BIKES_CAPACITY = 10;
-    public static final int INITIAL_CLIENTS_CAPACITY = 10;
-    
-    
-    public static final int CENT_TO_EURO_COEFFICIENT = 100;
-    
+    private static final String INVALID_COMAND_MSG = "Invalid command.";
+    private static final String EXIT_MSG = "Application exited.";
+
+    private static final String INSTALL = "install";
+    private static final String EXIT = "exit";
+    private static final String ADD = "add";
+    private static final String REGISTER = "register";
+    private static final String PICK_UP = "pickup";
+    private static final String RETURN = "return";
+    private static final String STATION = "station";
+    private static final String PAY  = "pay";
+    private static final String TOP = "top";
+
+    private static final String STATION_EXISTS = "Station %s already exists.%n";
+    private static final String INVALID_CAPACITY = "Station %s cannot be created with %d docking stations.%n";
+    private static final String STATION_SUCCESSFULLY_CREATED = "Station %s is available with %d docking stations.%n";
+    private static final String EMPTY_STATION = "No bike available.%n";
+    private static final String FULL_STATION = "Station %s is full.%n";
+
+    private static final String BIKE_EXISTS = "Bike %s already exists.%n";
+    private static final String INEXISTENT_STATION = "Station %s not found.%n";
+    private static final String NO_FREE_DOCKS = "Station %s does not have available docks.%n";
+    private static final String BIKE_SUCCESSFULLY_ADDED = "Station %s now has bike %s in one of its docking stations.%n";
+    private static final String BIKE_SUCCESSFULLY_UNLOCKED = "Bike %s unlocked.%n";
+    private static final String BIKE_SUCCESSFULLY_RETURNED = "Bike returned. Cost: %.2f euros.%n";
+
+    private static final String USER_ALREADY_REGISTERED = "User %s already registered.%n";
+    private static final String USER_SUCCESSFULLY_ADDED = "User %s successfully registered with balance %.2f euros.%n";
+    private static final String INEXISTENT_USER = "User %s not registered.%n";
+    private static final String INSUFFICIENT_BALANCE = "Insufficient balance.%n";
+    private static final String USER_ALREADY_RIDING = "User %s already riding.%n";
+    private static final String USER_NOT_RIDING = "User %s is not riding.%n";
+    private static final String INVALID_AMOUNT = "Invalid amount %.2f euros.%n";
+    private static final String BALANCE_SUCCESSFULLY_UPDATED = "%s has a balance of %.2f euros.%n";
+
+    private static  final int INITIAL_STATIONS_CAPACITY = 10;
+    private static final int INITIAL_BIKES_CAPACITY = 10;
+    private static  final int INITIAL_CLIENTS_CAPACITY = 10;
+
+
+    private static  final int CENT_TO_EURO_COEFFICIENT = 100;
+
     private Station[] stations = new Station[INITIAL_STATIONS_CAPACITY];
     private int stationsCount = 0;
     

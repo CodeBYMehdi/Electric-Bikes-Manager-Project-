@@ -12,12 +12,10 @@ public class Client {
     private int totalMinutes;
     private final String userName;
     private int balance;
-    private boolean isRiding;
 
     public Client(String userName, int balance) {
         this.userName = userName;
         this.balance = balance;
-        this.isRiding = false;
     }
     public Bike getCurrentBike() {return currentBike;}
     public int getComplTrips() {return complTrips;}
@@ -27,8 +25,6 @@ public class Client {
 
     public String getUserName() {return userName;}
     public int getBalance() {return balance;}
-    public boolean getIsRiding() {return isRiding;}
-    
     public boolean canPickBike() {return balance >= 100;}
     
     public boolean existsClient(String otherClient) {return userName.equals(otherClient);}
