@@ -26,7 +26,7 @@ public class Station {
 
     public int getDockedBikesCount() {return dockedBikesCount;}
 
-    public BikeIterator getBikeIterator() {return new BikeIterator(dockedBikes,
+    public BikeIterator getBikeIterator() {return new BikeIterator(getSortedBikes(),
         dockedBikesCount);}
     
     public boolean existsStation(String otherStation) {return stationName.equals(otherStation);}
