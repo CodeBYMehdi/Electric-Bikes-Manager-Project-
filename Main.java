@@ -25,6 +25,7 @@ public class Main{
     private static final String INVALID_CAPACITY = "Station %s cannot be created with %d docking stations.%n";
     private static final String STATION_SUCCESSFULLY_CREATED = "Station %s is available with %d docking stations.%n";
     private static final String EMPTY_STATION = "No bike available.%n";
+    private static final String STATION_HAS_NO_BIKES = "Station %s has no bikes.%n";
     private static final String FULL_STATION = "Station %s is full.%n";
 
     private static final String BIKE_EXISTS = "Bike %s already exists.%n";
@@ -43,10 +44,11 @@ public class Main{
     private static final String INVALID_AMOUNT = "Invalid amount %.2f euros.%n";
     private static final String BALANCE_SUCCESSFULLY_UPDATED = "%s has a balance of %.2f euros.%n";
 
+    private static final String NO_TOP_MSG = "No trips registered" ;
+
     private static  final int INITIAL_STATIONS_CAPACITY = 10;
     private static final int INITIAL_BIKES_CAPACITY = 10;
     private static  final int INITIAL_CLIENTS_CAPACITY = 10;
-
 
     private static  final int CENT_TO_EURO_COEFFICIENT = 100;
 
@@ -58,18 +60,26 @@ public class Main{
     
     private Client[] clients = new Client[INITIAL_CLIENTS_CAPACITY];
     private int clientsCount = 0;
+    private int currentTime=0;
 
     public void growStations() {
         Station[] moreStations = new Station[stations.length + INITIAL_STATIONS_CAPACITY];
-        
+
         for (int i = 0; i < stations.length; i++) {
             moreStations[i] = stations[i];
         }
         
         stations = moreStations;
     } 
-    
-    public void growBikes() {
+    private void updateTime(int timestamp){
+        int elapsedMinutes = timestamp-currentTime;
+
+        for (int i = 0; i < stationsCount; i++) {
+            stations[i].rechargeBike(elapsedMinutes);
+        }
+        currentTime = timestamp;
+    }
+    private void growBikes() {
         Bike[] moreBikes = new Bike[bikes.length + INITIAL_BIKES_CAPACITY];
         
         for (int i = 0; i < bikesCount; i++) {
@@ -139,7 +149,7 @@ public class Main{
         }
         
     }
-    public void processExit(){System.out.printf(EXIT_MSG);}
+    private void processExit(){System.out.println(EXIT_MSG);}
     
     public void processAdd(Scanner in) {
         String bikeId = in.next();
@@ -186,18 +196,22 @@ public class Main{
             System.out.printf(USER_SUCCESSFULLY_ADDED, userName, (double) balance/CENT_TO_EURO_COEFFICIENT);   
         }
     }
-    public void processPickUp(Scanner in) {
+    private void processPickUp(Scanner in) {
         String userName = in.next();
         String stationName = in.next();
         int timestamp = in.nextInt();
-        
-        if (findClient(userName) == null) {
+
+        updateTime(timestamp);
+        Client client = findClient(userName);
+        Station station = findStation(stationName);
+
+        if (client == null) {
             System.out.printf(INEXISTENT_USER, userName);
-        } else if (findStation(stationName) == null) {
+        } else if (station == null) {
             System.out.printf(INEXISTENT_STATION, stationName);
-        } else if (findClient(userName).isRiding()) {
+        } else if (client.isRiding()) {
             System.out.printf(USER_ALREADY_RIDING, userName);
-        } else if (!findClient(userName).canPickBike()) {
+        } else if (!client.canPickBike()) {
             System.out.printf(INSUFFICIENT_BALANCE);
         } else {
             Bike pickedBike = findStation(stationName).pickupBike();
@@ -210,19 +224,23 @@ public class Main{
         }
     }
         
-    public void processReturn(Scanner in){
+    private void processReturn(Scanner in){
         String userName = in.next();
         String stationName = in.next();
         int timestamp = in.nextInt();
+        updateTime(timestamp);
+
+        Client client = findClient(userName);
+        Station station = findStation(stationName);
         
-        if (findClient(userName) == null) {
+        if (client == null) {
             System.out.printf(INEXISTENT_USER, userName);
-        } else if (findStation(stationName) == null) {
+        } else if (station== null) {
             System.out.printf(INEXISTENT_STATION, stationName);
-        } else if (!findClient(userName).isRiding()) {
+        } else if (!client.isRiding()) {
             System.out.printf(USER_NOT_RIDING, userName);
         } else {
-            if (!findStation(stationName).existsFreeDock()) {
+            if (!station.existsFreeDock()) {
                 System.out.printf(FULL_STATION, stationName);
             } else {
                 Bike usedBike = findClient(userName).getCurrentBike();
@@ -233,8 +251,30 @@ public class Main{
             }
         }
     }
-    public void processStation(Scanner in){
-        //TODO
+    private void processStation(Scanner in){
+        String stationName = in.next();
+        int timestamp = in.nextInt();
+        updateTime(timestamp);
+
+        Station station = findStation(stationName);
+        if (station == null) {
+            System.out.printf(INEXISTENT_STATION, stationName);
+        }else if (station.isEmpty()) {
+            System.out.printf(STATION_HAS_NO_BIKES, stationName);
+        } else {
+            printStation(station);
+        }
+    }
+    private void printStation(Station station) {
+        System.out.printf("%s: %d/%d docks occupied.%n",
+                station.getStationName(),
+                station.getDockedBikesCount(),
+                station.getCapacity());
+        BikeIterator bikeIterator = station.getBikeIterator();
+        while (bikeIterator.hasNext()) {
+            Bike bike = bikeIterator.next();
+            System.out.printf("%s, %d%%.%n", bike.getId(), bike.getBattery());
+        }
     }
     public void processPay(Scanner in){
         String userName = in.next();
@@ -250,13 +290,67 @@ public class Main{
                 (double) findClient(userName).getBalance()/CENT_TO_EURO_COEFFICIENT);
         }
     }
+
+    private int topTrips(){
+        int mostTripsCount = 0;
+        for (int i =0 ; i < clients.length; i++){
+            if (clients[i].getComplTrips() > mostTripsCount){
+                mostTripsCount = clients[i].getComplTrips();
+            }
+        } return mostTripsCount;
+    }
+
+    private boolean topPlaces(Client first, Client second){
+        if (first.getTotalMinutes() != second.getTotalMinutes()) {
+            return first.getTotalMinutes() > second.getTotalMinutes();
+        }
+        return first.getUserName().compareTo(second.getUserName())<0;
+    }
+
+    private void sortTop(Client[] top, int count){
+        for(int i =0 ; i < count; i++){
+            int bestId = i;
+            for(int j =i+1 ; j < count ; j++){
+                if(topPlaces(top[j], top[bestId])){
+                    bestId = j;
+                }
+            }
+            Client temp = top[i];
+            top[i] = top[bestId];
+            top[bestId] = temp;
+        }
+
+    }
+
+    private void printTop(Client[] top, int count){
+        for (int i =0 ; i < count; i++){
+            Client client = top[i];
+            System.out.printf("%s, %d, %d% minutes.%n", client.getUserName(),
+                    client.getComplTrips(),
+                    client.getTotalMinutes());
+        }
+    }
     public void processTop(){
-        //TODO
+        int mostTripsCount = topTrips();
+        if(mostTripsCount == 0) {
+            System.out.println(NO_TOP_MSG);
+            return;
+        }
+        Client[] top = new Client[clientsCount];
+        int count = 0;
+        for (int i =0 ; i < clientsCount; i++){
+            if (clients[i].getComplTrips() == mostTripsCount){
+                top[count] = clients[i];
+                count++;
+            }
+        }
+        sortTop(top, count);
+        printTop(top, count);
     }
     public void processUnknownCommand(){System.out.println(INVALID_COMAND_MSG);}
     
     
-    void processCommands(Scanner in){
+    private void processCommands(Scanner in){
         String command;
         do {
             command = in.nextLine();
@@ -284,6 +378,8 @@ public class Main{
     
     public static void main(String[] args) {
         Scanner in =  new Scanner(System.in);
+        Main program = new Main();
+        program.processCommands(in);
         in.close();
     }
 }
