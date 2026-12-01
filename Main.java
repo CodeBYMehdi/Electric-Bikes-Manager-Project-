@@ -44,7 +44,7 @@ public class Main{
     private static final String INVALID_AMOUNT = "Invalid amount %.2f euros.%n";
     private static final String BALANCE_SUCCESSFULLY_UPDATED = "%s has a balance of %.2f euros.%n";
 
-    private static final String NO_TOP_MSG = "No trips registered" ;
+    private static final String NO_TOP_MSG = "No trips registered." ;
 
     private static  final int INITIAL_STATIONS_CAPACITY = 10;
     private static final int INITIAL_BIKES_CAPACITY = 10;
@@ -293,7 +293,7 @@ public class Main{
 
     private int topTrips(){
         int mostTripsCount = 0;
-        for (int i =0 ; i < clients.length; i++){
+        for (int i =0 ; i < clientsCount; i++){
             if (clients[i].getComplTrips() > mostTripsCount){
                 mostTripsCount = clients[i].getComplTrips();
             }
@@ -351,12 +351,14 @@ public class Main{
     
     
     private void processCommands(Scanner in){
-        String command;
-        do {
-            command = in.nextLine();
-            executeOperations(in,
-                    command);
-        } while (!command.equals(EXIT) );
+       while(in.hasNext()){
+           String command = in.next();
+           executeOperations(in, command);
+           in.nextLine();
+           if(command.equals(EXIT)){
+               return;
+           }
+       }
     }
 
 

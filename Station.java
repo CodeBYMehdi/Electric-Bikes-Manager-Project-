@@ -89,7 +89,7 @@ public class Station {
                     bestId = j;
                 }
             }
-            Bike temp = sortedBikes[bestId];
+            Bike temp = sortedBikes[i];
             sortedBikes[i] = sortedBikes[bestId];
             sortedBikes[bestId] = temp;
         }
