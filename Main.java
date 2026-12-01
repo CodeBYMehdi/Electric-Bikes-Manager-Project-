@@ -8,7 +8,7 @@ import java.util.Scanner;
  */
 
 public class Main{
-    private static final String INVALID_COMAND_MSG = "Invalid command.";
+    private static final String INVALID_COMMAND_MSG = "Invalid command.";
     private static final String EXIT_MSG = "Application exited.";
 
     private static final String INSTALL = "install";
@@ -62,7 +62,7 @@ public class Main{
     private int clientsCount = 0;
     private int currentTime=0;
 
-    public void growStations() {
+    private void growStations() {
         Station[] moreStations = new Station[stations.length + INITIAL_STATIONS_CAPACITY];
 
         for (int i = 0; i < stations.length; i++) {
@@ -89,7 +89,7 @@ public class Main{
         bikes = moreBikes;
     }
     
-    public void growClients() {
+    private void growClients() {
         Client[] moreClients = new Client[clients.length + INITIAL_CLIENTS_CAPACITY];
         
         for (int i = 0; i < clientsCount; i++) {
@@ -99,7 +99,7 @@ public class Main{
         clients = moreClients;
     }
     
-    public Station findStation(String stationName) {
+    private Station findStation(String stationName) {
         for (int i = 0; i<stationsCount; i++) {
             if (stations[i].existsStation(stationName)) {
                 return stations[i];
@@ -108,7 +108,7 @@ public class Main{
         return null;
     }
     
-    public Bike findBike(String bikeId) {
+    private Bike findBike(String bikeId) {
         for (int i = 0; i < bikesCount; i++) {
             if (bikes[i].existsBike(bikeId)) {
                 return bikes[i];
@@ -117,7 +117,7 @@ public class Main{
         return null;
     }
     
-    public Client findClient(String userName) {
+    private  Client findClient(String userName) {
         for (int i = 0; i < clientsCount; i++) {
             if (clients[i].existsClient(userName)) {
                 return clients[i];
@@ -126,7 +126,7 @@ public class Main{
         return null;
     }
     
-    public void processInstall(Scanner in) {
+    private void processInstall(Scanner in) {
         String stationName = in.next();
         int capacity = in.nextInt();
         
@@ -151,7 +151,7 @@ public class Main{
     }
     private void processExit(){System.out.println(EXIT_MSG);}
     
-    public void processAdd(Scanner in) {
+    private void processAdd(Scanner in) {
         String bikeId = in.next();
         String stationName = in.next();
         
@@ -176,7 +176,7 @@ public class Main{
             System.out.printf(BIKE_SUCCESSFULLY_ADDED, stationName, bikeId);
         }
     }
-    public void processRegister(Scanner in){
+    private void processRegister(Scanner in){
         String userName = in.next();
         int balance = in.nextInt();
         
@@ -276,7 +276,7 @@ public class Main{
             System.out.printf("%s, %d%%.%n", bike.getId(), bike.getBattery());
         }
     }
-    public void processPay(Scanner in){
+    private void processPay(Scanner in){
         String userName = in.next();
         int amount = in.nextInt();
         
@@ -325,12 +325,12 @@ public class Main{
     private void printTop(Client[] top, int count){
         for (int i =0 ; i < count; i++){
             Client client = top[i];
-            System.out.printf("%s, %d, %d% minutes.%n", client.getUserName(),
+            System.out.printf("%s, %d, %d minutes.%n", client.getUserName(),
                     client.getComplTrips(),
                     client.getTotalMinutes());
         }
     }
-    public void processTop(){
+    private void processTop(){
         int mostTripsCount = topTrips();
         if(mostTripsCount == 0) {
             System.out.println(NO_TOP_MSG);
@@ -347,7 +347,7 @@ public class Main{
         sortTop(top, count);
         printTop(top, count);
     }
-    public void processUnknownCommand(){System.out.println(INVALID_COMAND_MSG);}
+    private void processUnknownCommand(){System.out.println(INVALID_COMMAND_MSG);}
     
     
     private void processCommands(Scanner in){
@@ -360,7 +360,7 @@ public class Main{
     }
 
 
-    public  void executeOperations(Scanner in, String command) {
+    private  void executeOperations(Scanner in, String command) {
         switch (command) {
             case INSTALL -> processInstall(in);
             case EXIT -> processExit();
