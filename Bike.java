@@ -33,9 +33,12 @@ public class Bike {
     }
     
     public void rechargingBattery(int time) {
-        battery += time;
-        if (battery > 100) {
+        int remain = 100 - battery;
+
+        if (time > remain) {
             battery = 100;
+        } else {
+            battery += time;
         }
     }
 }
