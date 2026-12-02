@@ -358,6 +358,9 @@ public class Main{
            if(command.equals(EXIT)){
                return;
            }
+           if (in.hasNextLine()) {
+               in.nextLine();
+           }
        }
     }
 
