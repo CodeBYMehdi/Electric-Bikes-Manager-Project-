@@ -22,9 +22,7 @@ public class Bike {
     public boolean existsBike(String otherBike) {return bikeId.equals(otherBike);}
     
     public boolean canBePicked() {return battery >= 20;}
-    
-    public boolean isFullyCharged() {return battery == 100;}
-    
+
     public void batteryUsage(int time) {
        battery -= (time/5);
        if (battery < 0) {
