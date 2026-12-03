@@ -1,10 +1,8 @@
 import java.util.Scanner;
 
 /**
- * 
- *
- * @author Mehdi Ben Jemia, Zakhar Alshuk
- * @version 0.0.1
+ * @author Mehdi Ben Jemia
+ * @author Zakhar Alshuk
  */
 
 public class Main{

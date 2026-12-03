@@ -1,9 +1,8 @@
 
 /**
- * This class defines the behavior of the Client/User 
- *
- * @author Mehdi Ben Jemia, Zakhar Alshuk
- * @version 0.0.1
+ * This class defines the behavior of the Client/User
+ * @author Mehdi Ben Jemia
+ * @author Zakhar Alshuk
  */
 public class Client {
     private Bike currentBike;

@@ -1,10 +1,8 @@
 
 /**
- * This class establishes the operating rules 
- * for the Electric Bike Stations
- *
- * @author Mehdi Ben Jemia, Zakhar Alshuk
- * @version 0.0.1
+ * This class establishes the operating rules for the Electric Bike Stations
+ * @author Mehdi Ben Jemia
+ * @author Zakhar Alshuk
  */
 public class Station {
     
