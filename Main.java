@@ -47,7 +47,7 @@ public class Main{
     private static final String TOP_PRINT = "%s, %d, %d minutes.%n";
     
     private static final String OCCUPIED_DOCKS = "%s: %d/%d docks occupied.%n";
-    private static final String BIKES_IN_STATION = "%s, %d%% %n";
+    private static final String BIKES_IN_STATION = "%s, %d%%.%n";
 
     private static  final int INITIAL_STATIONS_CAPACITY = 10;
     private static final int INITIAL_BIKES_CAPACITY = 10;
