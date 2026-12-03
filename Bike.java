@@ -7,6 +7,11 @@
 public class Bike {
     private final String bikeId;
     private int battery;
+	
+	
+	private static final int FULL_BATTERY = 100;
+	private static final int MIN_PICKUP_BATTERY = 20;
+	private static final int MINUTES_PER_BATTERY_PERCENT = 5;
 
     /**
      * Creates a bike with a full charged battery.
@@ -15,7 +20,7 @@ public class Bike {
      */
     public Bike(String bikeId) {
         this.bikeId = bikeId;
-        battery = 100;
+        battery = FULL_BATTERY;
     }
 
     /**
@@ -41,14 +46,14 @@ public class Bike {
      * Checks whether the bike has enough battery to start a trip.
      * @return true if the battery percentage at least 20%
      */
-    public boolean canBePicked() {return battery >= 20;}
+    public boolean canBePicked() {return battery >= MIN_PICKUP_BATTERY;}
 
     /**
      * Calculates the battery usage
      * @param time
      */
     public void batteryUsage(int time) {
-       battery -= (time/5);
+       battery -= (time/MINUTES_PER_BATTERY_PERCENT);
        if (battery < 0) {
            battery = 0; 
        }
@@ -59,10 +64,10 @@ public class Bike {
      * @param time
      */
     public void rechargingBattery(int time) {
-        int remain = 100 - battery;
+        int remain = FULL_BATTERY - battery;
 
         if (time > remain) {
-            battery = 100;
+            battery = FULL_BATTERY;
         } else {
             battery += time;
         }

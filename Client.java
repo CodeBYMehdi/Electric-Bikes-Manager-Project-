@@ -11,6 +11,10 @@ public class Client {
     private int totalMinutes;
     private final String userName;
     private int balance;
+	
+	private final static int MIN_BALANCE_TO_RIDE = 100;
+	private final static int MINUTES_PER_BLOCK = 45;
+	private final static int COST_PER_BLOCK = 100;
 
     public Client(String userName, int balance) {
         this.userName = userName;
@@ -24,7 +28,7 @@ public class Client {
 
     public String getUserName() {return userName;}
     public int getBalance() {return balance;}
-    public boolean canPickBike() {return balance >= 100;}
+    public boolean canPickBike() {return balance >= MIN_BALANCE_TO_RIDE;}
     
     public boolean existsClient(String otherClient) {return userName.equals(otherClient);}
 
@@ -39,8 +43,8 @@ public class Client {
     }
     public int rideCompletion(int timestamp){
         int duration = timestamp - pickupTime;
-        int parts = 1 + (duration - 1)/45;
-        int cost = parts * 100;
+        int parts = 1 + (duration - 1)/MINUTES_PER_BLOCK;
+        int cost = parts * COST_PER_BLOCK;
         currentBike.batteryUsage(duration);
         balance -= cost;
         complTrips++;
