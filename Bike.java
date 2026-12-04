@@ -16,6 +16,7 @@ public class Bike {
 
     /**
      * Creates a bike with a fully charged battery.
+	 *
      * @param bikeId the ID of the new bike
      * @pre bikeId is a valid bike ID.
      */
@@ -26,18 +27,21 @@ public class Bike {
 
     /**
      * Returns the ID bike´s ID.
+	 *
      * @return the bike ID.
      */
     public String getId() {return bikeId;}
 
     /**
      * Returns the current battery level.
+	 *
      * @return the battery percentage , from 0 to 100
      */
     public int getBattery() {return battery;}
 
     /**
      * Cheks whether the bike has the given ID.
+	 *
      * @param otherBike the ID to compare
      * @return true if the IDs match
      */
@@ -45,12 +49,14 @@ public class Bike {
 
     /**
      * Checks whether the bike has enough battery to start a trip.
+	 *
      * @return true if the battery percentage at least 20%
      */
     public boolean canBePicked() {return battery >= MIN_PICKUP_BATTERY;}
 
     /**
      * Reduces battery by one percent for every five minutes of ride.
+	 *
      * @param time the duration of the trip in minutes
      * @pre time >= 0
      */
@@ -63,6 +69,7 @@ public class Bike {
 
     /**
      * Recharges the battery by one percent per minute, up to 100%.
+	 *
      * @param time the number of minutes spent at a dock
      * @pre time >=0
      */
