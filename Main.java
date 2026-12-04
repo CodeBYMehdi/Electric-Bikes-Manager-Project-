@@ -7,9 +7,12 @@ import java.util.Scanner;
 
 public class Main{
     // CONSTANTS
+	
+	// Generic messages
     private static final String INVALID_COMMAND_MSG = "Invalid command.";
     private static final String EXIT_MSG = "Application exited.";
-
+	
+	// Commands
     private static final String INSTALL = "install";
     private static final String EXIT = "exit";
     private static final String ADD = "add";
@@ -19,21 +22,24 @@ public class Main{
     private static final String STATION = "station";
     private static final String PAY  = "pay";
     private static final String TOP = "top";
-
+	
+	// Station messages
     private static final String STATION_EXISTS = "Station %s already exists.%n";
     private static final String INVALID_CAPACITY = "Station %s cannot be created with %d docking stations.%n";
     private static final String STATION_SUCCESSFULLY_CREATED = "Station %s is available with %d docking stations.%n";
     private static final String EMPTY_STATION = "No bike available.%n";
     private static final String STATION_HAS_NO_BIKES = "Station %s has no bikes.%n";
     private static final String FULL_STATION = "Station %s is full.%n";
-
+	
+	// Bike messages
     private static final String BIKE_EXISTS = "Bike %s already exists.%n";
     private static final String INEXISTENT_STATION = "Station %s not found.%n";
     private static final String NO_FREE_DOCKS = "Station %s does not have available docks.%n";
     private static final String BIKE_SUCCESSFULLY_ADDED = "Station %s now has bike %s in one of its docking stations.%n";
     private static final String BIKE_SUCCESSFULLY_UNLOCKED = "Bike %s unlocked.%n";
     private static final String BIKE_SUCCESSFULLY_RETURNED = "Bike returned. Cost: %.2f euros.%n";
-
+	
+	// User messages
     private static final String USER_ALREADY_REGISTERED = "User %s already registered.%n";
     private static final String USER_SUCCESSFULLY_ADDED = "User %s successfully registered with balance %.2f euros.%n";
     private static final String INEXISTENT_USER = "User %s not registered.%n";
@@ -42,13 +48,16 @@ public class Main{
     private static final String USER_NOT_RIDING = "User %s is not riding.%n";
     private static final String INVALID_AMOUNT = "Invalid amount %.2f euros.%n";
     private static final String BALANCE_SUCCESSFULLY_UPDATED = "%s has a balance of %.2f euros.%n";
-
+	
+	// Top command related messages
     private static final String NO_TOP_MSG = "No trips registered." ;
     private static final String TOP_PRINT = "%s, %d, %d minutes.%n";
     
+	// Docks related messages
     private static final String OCCUPIED_DOCKS = "%s: %d/%d docks occupied.%n";
     private static final String BIKES_IN_STATION = "%s, %d%%.%n";
-
+	
+	// Array capacity integers.
     private static  final int INITIAL_STATIONS_CAPACITY = 10;
     private static final int INITIAL_BIKES_CAPACITY = 10;
     private static  final int INITIAL_CLIENTS_CAPACITY = 10;
@@ -67,7 +76,7 @@ public class Main{
     private int clientsCount = 0;
     private int currentTime=0;
 
-    
+    // Grows arrays filled with Station objects.
     private void growStations() {
         Station[] moreStations = new Station[stations.length + INITIAL_STATIONS_CAPACITY];
 
@@ -77,6 +86,13 @@ public class Main{
         
         stations = moreStations;
     } 
+	
+	/**
+     * Computes the elapsed time between the
+	 * input timestamp and the current time.
+	 *
+     * @param timestamp the new time in minutes
+     */
     private void updateTime(int timestamp){
         int elapsedMinutes = timestamp-currentTime;
 
@@ -85,6 +101,8 @@ public class Main{
         }
         currentTime = timestamp;
     }
+	
+	// Grows arrays filled with Bike objects.
     private void growBikes() {
         Bike[] moreBikes = new Bike[bikes.length + INITIAL_BIKES_CAPACITY];
         
@@ -95,6 +113,7 @@ public class Main{
         bikes = moreBikes;
     }
     
+	// Grows arrays filled with Client objects.
     private void growClients() {
         Client[] moreClients = new Client[clients.length + INITIAL_CLIENTS_CAPACITY];
         
@@ -105,7 +124,14 @@ public class Main{
         clients = moreClients;
     }
     
-    private Station findStation(String stationName) {
+	/** 
+	* Finds the station with a given station name in an array 
+	* filled with Station objects.
+	*
+    * @param stationName the name of the station
+    * @return the station or null if it does not exist
+    */
+	private Station findStation(String stationName) {
         for (int i = 0; i<stationsCount; i++) {
             if (stations[i].existsStation(stationName)) {
                 return stations[i];
@@ -114,6 +140,12 @@ public class Main{
         return null;
     }
     
+	/** 
+	* Finds the bike with a given bike Id in an array filled with Bike objects.
+	*
+	* @param bikeId the id of the bike
+    * @return the bike or null if it does not exist
+	*/
     private Bike findBike(String bikeId) {
         for (int i = 0; i < bikesCount; i++) {
             if (bikes[i].existsBike(bikeId)) {
@@ -123,7 +155,14 @@ public class Main{
         return null;
     }
     
-    private  Client findClient(String userName) {
+	/** 
+	* Finds the client with a given user name in 
+	* an array filled with Client objects.
+	*
+    * @param userName the name of the client
+    * @return the client or null if not registered
+	*/
+	private  Client findClient(String userName) {
         for (int i = 0; i < clientsCount; i++) {
             if (clients[i].existsClient(userName)) {
                 return clients[i];
@@ -132,6 +171,11 @@ public class Main{
         return null;
     }
     
+	/**
+	* Creates a new station with a given name and capacity.
+	*
+	* @param in user input of the station name and the capacity
+	*/
     private void processInstall(Scanner in) {
         String stationName = in.next();
         int capacity = in.nextInt();
@@ -155,8 +199,15 @@ public class Main{
         }
         
     }
+	
+	// Prints the exit message.
     private void processExit(){System.out.println(EXIT_MSG);}
     
+	/** 
+	* Docks a new bike with a given Id in a given station.
+	*
+	* @param in user input of the bike Id and the station name
+	*/
     private void processAdd(Scanner in) {
         String bikeId = in.next();
         String stationName = in.next();
@@ -182,6 +233,12 @@ public class Main{
             System.out.printf(BIKE_SUCCESSFULLY_ADDED, stationName, bikeId);
         }
     }
+	
+	/** 
+	* Creates a new client with a given user name and balance.
+	*
+	* @param in user input of the user name and the balance
+	*/
     private void processRegister(Scanner in){
         String userName = in.next();
         int balance = in.nextInt();
@@ -203,6 +260,14 @@ public class Main{
                 (double) balance/CENT_TO_EURO_COEFFICIENT);   
         }
     }
+	
+	/** 
+	* Creates an operation where a given user 
+	* in a given station at a given timestamp gets 
+	* the bike with the most battery in the station.
+	*
+	* @param in user input of the user name, the station name and the timestamp
+	*/
     private void processPickUp(Scanner in) {
         String userName = in.next();
         String stationName = in.next();
@@ -230,7 +295,14 @@ public class Main{
             }
         }
     }
-        
+      
+	/** 
+	* Creates an operation where a given user 
+	* returns a bike in a given station 
+	* at a given timestamp.
+	*
+	* @param in user input of the user name, the station name and the timestamp
+	*/
     private void processReturn(Scanner in){
         String userName = in.next();
         String stationName = in.next();
@@ -258,6 +330,13 @@ public class Main{
             }
         }
     }
+	
+	/** 
+	* Displays the docked bikes and their respective 
+	* battery levels in a given station at a given timestamp. (via printStation)
+	*
+	* @param in user input of the station name and the timestamp
+	*/
     private void processStation(Scanner in){
         String stationName = in.next();
         int timestamp = in.nextInt();
@@ -272,6 +351,13 @@ public class Main{
             printStation(station);
         }
     }
+	
+	/**
+	* Displays the docked bikes and their respective 
+	* battery levels in a given station at a given timestamp.
+	*
+	* @param station the station to display
+	*/
     private void printStation(Station station) {
         System.out.printf(OCCUPIED_DOCKS,
                 station.getStationName(),
@@ -283,6 +369,12 @@ public class Main{
             System.out.printf(BIKES_IN_STATION, bike.getId(), bike.getBattery());
         }
     }
+	
+	/**
+	* Adds a positive amount to a given client's balance.
+	*
+	* @param in user input of the user name of the client and the amount to add
+	*/
     private void processPay(Scanner in){
         String userName = in.next();
         int amount = in.nextInt();
@@ -297,8 +389,14 @@ public class Main{
                 (double) findClient(userName).getBalance()/CENT_TO_EURO_COEFFICIENT);
         }
     }
-
+	
+	/**
+	* Finds the highest number completed trips among all clients.
+	*
+	* @return mostTripsCount the highest number of completed trips or 0 if none
+	*/
     private int topTrips(){
+		
         int mostTripsCount = 0;
         for (int i =0 ; i < clientsCount; i++){
             if (clients[i].getComplTrips() > mostTripsCount){
@@ -306,14 +404,29 @@ public class Main{
             }
         } return mostTripsCount;
     }
-
+	
+	/**
+	* Compares two clients with total minutes for the ranking.
+	*
+	* @param first the first client
+	* @param second the second client
+	* @return true if first is ranked before second or false if second is ranked 
+	* before first
+	*/
     private boolean topPlaces(Client first, Client second){
         if (first.getTotalMinutes() != second.getTotalMinutes()) {
             return first.getTotalMinutes() > second.getTotalMinutes();
         }
         return first.getUserName().compareTo(second.getUserName())<0;
     }
-
+	
+	/**
+	* Sorts the clients of the array with a selection sort
+	* using topPlaces
+	*
+	* @param top the array of clients to sort
+	* @param count number of clients to sort
+	*/
     private void sortTop(Client[] top, int count){
         for(int i =0 ; i < count; i++){
             int bestId = i;
@@ -328,7 +441,13 @@ public class Main{
         }
 
     }
-
+	
+	/**
+	* Prints the name, completed trips and total minutes of each client.
+	*
+	* @param top the array of clients to print
+	* @param count number of clients to print
+	*/
     private void printTop(Client[] top, int count){
         for (int i =0 ; i < count; i++){
             Client client = top[i];
@@ -337,6 +456,10 @@ public class Main{
                     client.getTotalMinutes());
         }
     }
+	
+	/**
+	* Displays the clients with the most completed trips sorted
+	*/
     private void processTop(){
         int mostTripsCount = topTrips();
         if(mostTripsCount == 0) {
@@ -354,9 +477,18 @@ public class Main{
         sortTop(top, count);
         printTop(top, count);
     }
+	
+	/**
+	* Prints a message for an unknown command.
+	*/
     private void processUnknownCommand(){System.out.println(INVALID_COMMAND_MSG);}
     
-    
+    /**
+	* Main loop that executes each command input 
+	* if the command is exit in this case the loop stops
+	*
+	* @param in user input of the commands
+	*/
     private void processCommands(Scanner in){
         String command = in.next();
         while(!command.equals(EXIT)) {
@@ -367,7 +499,12 @@ public class Main{
         processExit();
     }
 
-
+	/**
+	* Associates a function to call to each command
+	*
+	* @param in user input of the command
+	* @param command command to execute
+	*/
     private  void executeOperations(Scanner in, String command) {
         switch (command) {
             case INSTALL -> processInstall(in);
@@ -383,7 +520,9 @@ public class Main{
         }
     }
     
-    
+    /**
+	* Program launch point.
+	*/
     public static void main(String[] args) {
         Scanner in =  new Scanner(System.in);
         Main program = new Main();
