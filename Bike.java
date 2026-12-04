@@ -5,10 +5,11 @@
  * @author  Zakhar Alshuk
  */
 public class Bike {
+	//ATTRIBUTES
     private final String bikeId;
     private int battery;
 	
-	
+	//CONSTANTS
 	private static final int FULL_BATTERY = 100;
 	private static final int MIN_PICKUP_BATTERY = 20;
 	private static final int MINUTES_PER_BATTERY_PERCENT = 5;
