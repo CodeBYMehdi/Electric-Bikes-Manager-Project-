@@ -1,6 +1,6 @@
 
 /**
- * This class stores a user balance , current ride and completed trips.
+ * This class stores a user's balance, current ride and completed trips.
  * @author Mehdi Ben Jemia
  * @author Zakhar Alshuk
  */
@@ -21,7 +21,7 @@ public class Client {
     /**
      * Creates a user with a start balance.
 	 *
-     * @param userName the names that identifies the user
+     * @param userName the name that identifies the user
      * @param balance the initial balance in cents
      * @pre userName is a valid username && balance >= 0
      */
@@ -31,21 +31,21 @@ public class Client {
     }
 
     /**
-     * Returns bike that is currently in ride.
+     * Returns the bike currently being ridden.
 	 *
      * @return the current bike, or null if the user is not riding
      */
     public Bike getCurrentBike() {return currentBike;}
 
     /**
-     * Returns the number of the trips the user has completed.
+     * Returns the number of trips the user has completed.
 	 *
      * @return the number of completed trips
      */
     public int getComplTrips() {return complTrips;}
 
     /**
-     * Returns the total time the user has spent on a completed trip.
+     * Returns the total time the user has spent on completed trips.
 	 *
      * @return the total duration in minutes
      */
@@ -61,7 +61,7 @@ public class Client {
     /**
      * Returns the name that identifies a user.
 	 *
-     * @return the user's nama
+     * @return the user's name
      */
     public String getUserName() {return userName;}
 
@@ -92,6 +92,7 @@ public class Client {
 	 *
      * @param bike the bike picked up by user
      * @param timestamp the pickup time in minutes
+     * @pre bike != null && !isRiding()
      */
     public void startRide(Bike bike , int timestamp ){
         currentBike = bike;
@@ -114,9 +115,9 @@ public class Client {
      * Ends the ride, calculates remaining battery level and deducts the price for ride.
      * Adds the completed trip and its duration to the user's totals.
 	 *
-     * @param timestamp the return time in minutes since the ride started
-     * @return the price in cents , 100 cents per 45-minute block
-     * @pre The user has a ride in progress && timestamp is later that the pickup time
+     * @param timestamp the return time in minutes
+     * @return the price in cents, 100 cents per 45-minute block
+     * @pre isRiding() && timestamp >= pickup time
      */
     public int rideCompletion(int timestamp){
         int duration = timestamp - pickupTime;

@@ -286,11 +286,11 @@ public class Main{
         } else if (!client.canPickBike()) {
             System.out.printf(INSUFFICIENT_BALANCE);
         } else {
-            Bike pickedBike = findStation(stationName).pickupBike();
+            Bike pickedBike = station.pickupBike();
             if (pickedBike == null) {
                 System.out.printf(EMPTY_STATION);
             } else {
-                findClient(userName).startRide(pickedBike, timestamp);
+                client.startRide(pickedBike, timestamp);
                 System.out.printf(BIKE_SUCCESSFULLY_UNLOCKED, pickedBike.getId());
             }
         }
@@ -322,9 +322,9 @@ public class Main{
             if (!station.existsFreeDock()) {
                 System.out.printf(FULL_STATION, stationName);
             } else {
-                Bike usedBike = findClient(userName).getCurrentBike();
-                findStation(stationName).addBike(usedBike);
-                int price = findClient(userName).rideCompletion(timestamp);
+                Bike usedBike = client.getCurrentBike();
+                station.addBike(usedBike);
+                int price = client.rideCompletion(timestamp);
                 System.out.printf(BIKE_SUCCESSFULLY_RETURNED, 
                     (double) price/CENT_TO_EURO_COEFFICIENT);
             }
@@ -379,19 +379,20 @@ public class Main{
         String userName = in.next();
         int amount = in.nextInt();
         
-        if (findClient(userName) == null) {
+        Client client = findClient(userName);
+        if (client == null) {
             System.out.printf(INEXISTENT_USER, userName);
         } else if (amount <= 0) {
             System.out.printf(INVALID_AMOUNT, (double) amount/CENT_TO_EURO_COEFFICIENT);
         } else {
-            findClient(userName).pay(amount);
+            client.pay(amount);
             System.out.printf(BALANCE_SUCCESSFULLY_UPDATED, userName, 
-                (double) findClient(userName).getBalance()/CENT_TO_EURO_COEFFICIENT);
+                (double) client.getBalance()/CENT_TO_EURO_COEFFICIENT);
         }
     }
 	
 	/**
-	* Finds the highest number completed trips among all clients.
+	* Finds the highest number of completed trips among all clients.
 	*
 	* @return mostTripsCount the highest number of completed trips or 0 if none
 	*/

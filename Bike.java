@@ -26,7 +26,7 @@ public class Bike {
     }
 
     /**
-     * Returns the ID bike´s ID.
+     * Returns the bike's ID.
 	 *
      * @return the bike ID.
      */
@@ -35,12 +35,12 @@ public class Bike {
     /**
      * Returns the current battery level.
 	 *
-     * @return the battery percentage , from 0 to 100
+     * @return the battery percentage, from 0 to 100
      */
     public int getBattery() {return battery;}
 
     /**
-     * Cheks whether the bike has the given ID.
+     * Checks whether the bike has the given ID.
 	 *
      * @param otherBike the ID to compare
      * @return true if the IDs match
@@ -50,7 +50,7 @@ public class Bike {
     /**
      * Checks whether the bike has enough battery to start a trip.
 	 *
-     * @return true if the battery percentage at least 20%
+     * @return true if the battery percentage is at least 20%
      */
     public boolean canBePicked() {return battery >= MIN_PICKUP_BATTERY;}
 
@@ -71,7 +71,7 @@ public class Bike {
      * Recharges the battery by one percent per minute, up to 100%.
 	 *
      * @param time the number of minutes spent at a dock
-     * @pre time >=0
+     * @pre time >= 0
      */
     public void rechargingBattery(int time) {
         int remain = FULL_BATTERY - battery;
